@@ -91,6 +91,7 @@ class SmartCityPredictor:
         
         # Features for energy prediction
         feature_cols = [col for col in df_encoded.columns if col.startswith('sector_') or col in ['month', 'dayofweek', 'quarter']]
+        df_encoded = df_encoded.dropna(subset=feature_cols + ['consumption_mwh'])
         X = df_encoded[feature_cols]
         y = df_encoded['consumption_mwh']
         
